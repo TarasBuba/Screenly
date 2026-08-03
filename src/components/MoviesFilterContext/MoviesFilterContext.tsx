@@ -8,6 +8,9 @@ type MoviesFilterContextValue = {
   debouncedValue: string;
   inputValue: string;
   setInputValue: (value: string) => void;
+  mode: 'search' | 'filter';
+  // setMode: (value: 'search' | 'filter') => void;
+  changeMode: (newMode: 'search' | 'filter') => void;
 };
 
 const MoviesFilterContext = createContext<MoviesFilterContextValue | undefined>(

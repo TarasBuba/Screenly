@@ -6,6 +6,17 @@ const MoviesFilterProvider = ({ children }) => {
   const { inputValue, setInputValue, debouncedValue } = useSearchInput();
   const [currentGenre, setCurrentGenre] = useState<number | null>(null);
   const [sortBy, setSortBy] = useState<string>('popularity.desc');
+  const [mode, setMode] = useState<'search' | 'filter'>('filter');
+  const changeMode = (newMode: 'search' | 'filter') => {
+    if(newMode === 'search') {
+      setMode(newMode);
+      setCurrentGenre(null);
+      setSortBy('popularity.desc');
+    }else if(newMode === 'filter') {
+      setMode(newMode);
+      setInputValue('');
+    }
+  }
 
   return (
     <>
@@ -18,6 +29,9 @@ const MoviesFilterProvider = ({ children }) => {
           debouncedValue,
           inputValue,
           setInputValue,
+          mode,
+          // setMode,
+          changeMode,
         }}
       >
         {children}

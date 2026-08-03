@@ -6,10 +6,17 @@ import SortBy from '../SortBy/SortBy';
 import ContainerGenresFilter from '../GenreFilter/ContainerGenresFilter';
 import SearchInputContainer from '../SearchInput/SearchInputContainer';
 import useMoviesFilter from '../MoviesFilterContext/useMoviesFiter';
+import ContainerSearchModeSelector from '../SearchModeSelector/ContainerSearchModeSelector';
 
 const ContainerMoviesTable = () => {
-  const { currentGenre, setCurrentGenre, sortBy, setSortBy, debouncedValue } =
-    useMoviesFilter();
+  const {
+    currentGenre,
+    setCurrentGenre,
+    sortBy,
+    setSortBy,
+    debouncedValue,
+    mode,
+  } = useMoviesFilter();
   const { page, nextPage, prevPage, resetPage } = usePagination();
 
   const handleSortChange = (newValue: string) => {
@@ -21,7 +28,6 @@ const ContainerMoviesTable = () => {
     sortBy,
     currentGenre,
     debouncedValue,
-   
   );
 
   if (isLoading) {
@@ -38,12 +44,18 @@ const ContainerMoviesTable = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Movies</h1>
         <div className="flex flex-wrap items-center gap-5">
-          <SearchInputContainer />
-          <SortBy sortBy={sortBy} onSortChange={handleSortChange} />
-          <ContainerGenresFilter
-            currentGenre={currentGenre}
-            setCurrentGenre={setCurrentGenre}
-          />
+          <ContainerSearchModeSelector />
+          {mode === 'search' ? (
+            <SearchInputContainer />
+          ) : (
+            <>
+              <SortBy sortBy={sortBy} onSortChange={handleSortChange} />
+              <ContainerGenresFilter
+                currentGenre={currentGenre}
+                setCurrentGenre={setCurrentGenre}
+              />
+            </>
+          )}
         </div>
       </div>
       <ViewMoviesTable movies={movies} totalPages={totalPages} />

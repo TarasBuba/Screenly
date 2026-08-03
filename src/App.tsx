@@ -1,12 +1,12 @@
 import './App.css';
-import ContainerMoviesTable from './components/MoviesTable/ContainerMoviesTable';
+import MoviesTableContainer from './components/MoviesTable/MoviesTableContainer';
 import MoviesFilterProvider from './components/MoviesFilterContext/MoviesFilterProvider';
 
 function App() {
   return (
     <>
       <MoviesFilterProvider>
-        <ContainerMoviesTable />
+        <MoviesTableContainer />
       </MoviesFilterProvider>
     </>
   );

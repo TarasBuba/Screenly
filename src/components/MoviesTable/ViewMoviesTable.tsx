@@ -1,3 +1,5 @@
+import { Link } from '@tanstack/react-router';
+
 type props = {
   movies: {
     id?: number;
@@ -27,7 +29,11 @@ const ViewMoviesTable = ({ movies, totalPages }: props) => {
           <tbody className="bg-white divide-y divide-gray-200 ">
             {movies.map((movie) => (
               <tr key={movie.id} className="border-b border-gray-200">
-                <td className="px-4 py-2">{movie.title}</td>
+                <td className="px-4 py-2">
+                  <Link to={`/movie/$movieId`} params={{ movieId: String(movie.id) }}>
+                    {movie.title}
+                  </Link>
+                </td>
                 <td className="px-4 py-2">{movie.release_date}</td>
                 <td className="px-4 py-2">{movie.vote_average}</td>
                 <td className="px-4 py-2">{movie.vote_count}</td>
