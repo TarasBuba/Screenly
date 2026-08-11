@@ -23,39 +23,35 @@ const ContainerMoviesTable = () => {
     setSortBy(newValue);
     resetPage();
   };
-  const { data, isLoading, error, isFetching } = useMoviesTable(
+  const { data} = useMoviesTable(
     page,
     sortBy,
     currentGenre,
     debouncedValue,
   );
-
-  if (isLoading) {
-    return <div>Loading...</div>;
-  }
-  if (error) {
-    return <div>Error: {error.message}</div>;
-  }
+ 
   const movies = data?.movies;
   const totalPages = data?.totalPages;
 
   return (
     <div className="m-auto p-4">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 sticky top-0 backdrop-blur-md z-10 bg-opacity-50 rounded-md">
         <h1 className="text-2xl font-bold text-gray-900">Movies</h1>
-        <div className="flex flex-wrap items-center gap-5">
+        <div className="grid-cols-[auto_minmax(510px,1fr)] grid gap-4">
           <ContainerSearchModeSelector />
-          {mode === 'search' ? (
-            <SearchInputContainer />
-          ) : (
-            <>
-              <SortBy sortBy={sortBy} onSortChange={handleSortChange} />
-              <ContainerGenresFilter
-                currentGenre={currentGenre}
-                setCurrentGenre={setCurrentGenre}
-              />
-            </>
-          )}
+
+            {mode === 'search' ? (
+              <SearchInputContainer />
+            ) : (
+              <div className="flex flex-col md:flex-row md:items-center gap-4">
+                <SortBy sortBy={sortBy} onSortChange={handleSortChange} />
+                <ContainerGenresFilter
+                  currentGenre={currentGenre}
+                  setCurrentGenre={setCurrentGenre}
+                />
+              </div>
+            )}
+         
         </div>
       </div>
       <ViewMoviesTable movies={movies} totalPages={totalPages} />
@@ -64,7 +60,6 @@ const ContainerMoviesTable = () => {
         totalPages={totalPages}
         nextPage={nextPage}
         prevPage={prevPage}
-        isFetching={isFetching}
       />
     </div>
   );

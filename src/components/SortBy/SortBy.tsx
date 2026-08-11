@@ -5,7 +5,7 @@ type SortByProps = {
 
 const SortBy = ({ sortBy, onSortChange }: SortByProps) => {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2 whitespace-nowrap">
       <label htmlFor="sort-by" className="">
         Sort by:
       </label>

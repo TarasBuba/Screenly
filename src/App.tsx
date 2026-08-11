@@ -1,12 +1,15 @@
 import './App.css';
 import MoviesTableContainer from './components/MoviesTable/MoviesTableContainer';
 import MoviesFilterProvider from './components/MoviesFilterContext/MoviesFilterProvider';
+import { Suspense } from 'react';
 
 function App() {
   return (
     <>
       <MoviesFilterProvider>
-        <MoviesTableContainer />
+        <Suspense fallback={<div>Loading...</div>}>
+          <MoviesTableContainer />
+        </Suspense>
       </MoviesFilterProvider>
     </>
   );

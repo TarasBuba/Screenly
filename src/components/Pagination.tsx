@@ -3,13 +3,11 @@ const Pagination = ({
   totalPages,
   nextPage,
   prevPage,
-  isFetching,
 }: {
   page: number;
   totalPages: number;
   nextPage: () => void;
   prevPage: () => void;
-  isFetching: boolean;
 }) => {
   return (
     <div className="flex items-center justify-center gap-4 mt-4">
@@ -21,9 +19,6 @@ const Pagination = ({
         Previous
       </button>
 
-      <div className={isFetching? '': 'invisible'}>
-        <div className="w-5 h-5 border-t-2 border-b-2 border-blue-500 rounded-full animate-spin"></div>
-      </div>
       {`Page ${page} of ${totalPages}`}
 
       <div className="w-5 h-5"></div>
