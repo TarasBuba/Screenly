@@ -1,10 +1,9 @@
 import ViewGenreFilter from './ViewGenreFilter';
 import useGenresFilter from './useGenresFilter';
-import { useState } from 'react';
 
 type props={
     currentGenre : number | null;
-    setCurrentGenre: ()=>void;
+    setCurrentGenre: (id: number | null) => void;
 }
 
 

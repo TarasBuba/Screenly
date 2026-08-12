@@ -4,7 +4,7 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 function useMoviesTable(
   page: number,
   sortBy: string,
-  currentGenre: number,
+  currentGenre: number | null,
   debouncedValue: string,
 ) {
   return useSuspenseQuery(

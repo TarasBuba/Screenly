@@ -3,7 +3,7 @@ import { keepPreviousData, queryOptions } from '@tanstack/react-query';
 type MoviesQueryOptions = {
   page: number;
   sortBy: string;
-  currentGenre: number;
+  currentGenre: number | null;
   debouncedValue: string;
 };
 

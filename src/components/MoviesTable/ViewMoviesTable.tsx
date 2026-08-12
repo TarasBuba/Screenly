@@ -16,7 +16,7 @@ type props = {
   totalPages: number;
 };
 
-const ViewMoviesTable = ({ movies, totalPages }: props) => {
+const ViewMoviesTable = ({ movies }: props) => {
   const genres = useGenres();
 
   return (
@@ -51,7 +51,7 @@ const ViewMoviesTable = ({ movies, totalPages }: props) => {
                    
                 <td className="px-4 py-2">
                   {movie.genre_ids
-                    ?.map((genreId) => genres?.find((genre) => genre.id === genreId)?.name ?? '')
+                    ?.map((genreId: number) => genres?.find((genre: { id: number; name: string }) => genre.id === genreId)?.name ?? '')
                     .join(', ')}
                 </td>
                 <td className="px-4 py-2">{new Date(movie.release_date).toLocaleDateString('en-US',{year: 'numeric', month: 'long', day: 'numeric'})}</td>

@@ -2,7 +2,7 @@ import MoviesFilterContext from './MoviesFilterContext';
 import { useState } from 'react';
 import useSearchInput from '../SearchInput/useSearchInput';
 
-const MoviesFilterProvider = ({ children }) => {
+const MoviesFilterProvider = ({ children }: { children: React.ReactNode }) => {
   const { inputValue, setInputValue, debouncedValue } = useSearchInput();
   const [currentGenre, setCurrentGenre] = useState<number | null>(null);
   const [sortBy, setSortBy] = useState<string>('popularity.desc');

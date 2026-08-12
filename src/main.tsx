@@ -11,6 +11,18 @@ const router = createRouter({
   routeTree,
   context: {
     queryClient: queryClient,
+    errorComponent: ({ error }) => (
+      <div>
+        <h1>Error</h1>
+        <p>{error.message}</p>
+      </div>
+    ),
+    notFoundComponent: () => (
+      <div>
+        <h1>404 - Not Found</h1>
+        <p>The page you are looking for does not exist.</p>
+      </div>
+    ),
   },
 });
 
