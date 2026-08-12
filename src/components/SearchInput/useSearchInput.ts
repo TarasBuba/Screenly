@@ -1,11 +1,18 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useTransition } from 'react';
 
 const useSearchInput = () => {
   const [inputValue, setInputValue] = useState<string>('');
   const [debouncedValue, setDebouncedValue] = useState<string>('');
+  const [, startTransition] = useTransition();
 
   useEffect(() => {
-    const currInterval = setTimeout(() => setDebouncedValue(inputValue), 500);
+    const currInterval = setTimeout(
+      () =>
+        startTransition(() => {
+          setDebouncedValue(inputValue);
+        }),
+      500,
+    );
 
     return () => clearTimeout(currInterval);
   }, [inputValue]);
