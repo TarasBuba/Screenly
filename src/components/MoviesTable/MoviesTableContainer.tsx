@@ -33,6 +33,7 @@ const ContainerMoviesTable = () => {
   const movies = data?.movies;
   const totalPages = data?.totalPages;
 
+  // теж гарно побито на компоненти, зрозуміло що до чого, що за що відповідає, на рівень вище перших разів, коли я твій код дивився))
   return (
     <div className="m-auto p-4">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 sticky top-0 backdrop-blur-md z-10 bg-opacity-50 rounded-md">

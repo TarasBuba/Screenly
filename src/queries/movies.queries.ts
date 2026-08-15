@@ -37,7 +37,7 @@ async function fetchMovies({
 
   const response = await fetch(url, {
     headers: {
-      Authorization: `Bearer ${bearerToken}`,
+      Authorization: `Bearer ${bearerToken}`, // на сервер)
       accept: 'application/json',
     },
   });
@@ -45,6 +45,9 @@ async function fetchMovies({
   if (!response.ok) {
     throw new Error('Network response was not ok');
   }
+  /**
+   * помилку можна обробити і вивести текст якийсь
+   */
 
   const data = await response.json();
 
