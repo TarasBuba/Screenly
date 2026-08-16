@@ -7,6 +7,7 @@ import ContainerGenresFilter from '../GenreFilter/ContainerGenresFilter';
 import SearchInputContainer from '../SearchInput/SearchInputContainer';
 import useMoviesFilter from '../MoviesFilterContext/useMoviesFiter';
 import ContainerSearchModeSelector from '../SearchModeSelector/ContainerSearchModeSelector';
+import { useTransition } from 'react';
 
 const ContainerMoviesTable = () => {
   const {
@@ -19,9 +20,13 @@ const ContainerMoviesTable = () => {
   } = useMoviesFilter();
   const { page, nextPage, prevPage, resetPage } = usePagination();
 
+  const [, startTransition] = useTransition();
+
   const handleSortChange = (newValue: string) => {
-    setSortBy(newValue);
-    resetPage();
+    startTransition(() => {
+      setSortBy(newValue);
+      resetPage();
+    });
   };
   const { data} = useMoviesTable(
     page,
@@ -29,6 +34,12 @@ const ContainerMoviesTable = () => {
     currentGenre,
     debouncedValue,
   );
+
+  const handleGenreChange = (id: number | null) => {
+  startTransition(() => {
+    setCurrentGenre(id);
+  });
+};
  
   const movies = data?.movies;
   const totalPages = data?.totalPages;
@@ -47,7 +58,7 @@ const ContainerMoviesTable = () => {
                 <SortBy sortBy={sortBy} onSortChange={handleSortChange} />
                 <ContainerGenresFilter
                   currentGenre={currentGenre}
-                  setCurrentGenre={setCurrentGenre}
+                  setCurrentGenre={handleGenreChange}
                 />
               </div>
             )}

@@ -1,5 +1,5 @@
 import MoviesFilterContext from './MoviesFilterContext';
-import { useState } from 'react';
+import { useState, useTransition } from 'react';
 import useSearchInput from '../SearchInput/useSearchInput';
 
 const MoviesFilterProvider = ({ children }: { children: React.ReactNode }) => {
@@ -7,16 +7,19 @@ const MoviesFilterProvider = ({ children }: { children: React.ReactNode }) => {
   const [currentGenre, setCurrentGenre] = useState<number | null>(null);
   const [sortBy, setSortBy] = useState<string>('popularity.desc');
   const [mode, setMode] = useState<'search' | 'filter'>('filter');
+  const [, startTransition] = useTransition();
   const changeMode = (newMode: 'search' | 'filter') => {
-    if(newMode === 'search') {
-      setMode(newMode);
-      setCurrentGenre(null);
-      setSortBy('popularity.desc');
-    }else if(newMode === 'filter') {
-      setMode(newMode);
-      setInputValue('');
-    }
-  }
+    startTransition(() => {
+      if(newMode === 'search') {
+        setMode(newMode);
+        setCurrentGenre(null);
+        setSortBy('popularity.desc');
+      }else if(newMode === 'filter') {
+        setMode(newMode);
+        setInputValue('');
+      }
+    });
+  };
 
   return (
     <>
