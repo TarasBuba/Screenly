@@ -18,6 +18,7 @@ export const Route = createFileRoute('/movie/$movieId')({
   },
 });
 
+// не погано винести в окремий файл
 export function Movie() {
   const movieId = Route.useParams().movieId;
   const { data } = useSuspenseQuery(movieQueryOptions(movieId));
